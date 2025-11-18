@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Game Coach | Analysis Results</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        h2 {
+            color: #00aaff;
+            border-bottom: 2px solid #00aaff;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .metric-card {
+            background-color: #1e1e1e;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+        .metric-card h3 {
+            margin-top: 0;
+            color: #aaa;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        .metric-card .value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .coach-feedback, .visuals {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .coach-feedback h3 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+        .coach-feedback p {
+            line-height: 1.7;
+            color: #c0c0c0;
+        }
+        .heatmap-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .heatmap-container div {
+            text-align: center;
+        }
+        .heatmap-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #444;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        .back-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Analysis Results</h1>
+        <p>Here is the breakdown of your gameplay performance.</p>
+    </header>
+
+    <h2>Key Metrics</h2>
+    <div class="grid">
+        <div class="metric-card">
+            <h3>Player Accuracy</h3>
+            <div class="value">{{ results.player_accuracy_percent }}%</div>
+        </div>
+        <div class="metric-card">
+            <h3>Movement Score</h3>
+            <div class="value">{{ results.movement_score }}</div>
+        </div>
+        <div class="metric-card">
+            <h3>Weapon Handling</h3>
+            <div class="value">{{ results.weapon_handling_rating }}</div>
+        </div>
+        <div class="metric-card">
+            <h3>Enemy Appearances</h3>
+            <div class="value">{{ results.engagement_analysis.total_enemy_appearances }}</div>
+        </div>
+    </div>
+
+    <h2>AI Coach Feedback</h2>
+    <div class="coach-feedback">
+        {{ results.ai_coach_feedback | safe | nl2br }}
+    </div>
+
+    <h2>Visual Analysis</h2>
+    <div class="visuals">
+        <div class="heatmap-container">
+            <div>
+                <h3>Movement Heatmap</h3>
+                <img src="{{ url_for('uploaded_file', filename=results.movement_heatmap_path) }}" alt="Movement Heatmap">
+            </div>
+            <div>
+                <h3>Firing Hotspots</h3>
+                <img src="{{ url_for('uploaded_file', filename=results.firing_heatmap_path) }}" alt="Firing Heatmap">
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="{{ url_for('upload_file') }}" class="back-link">Analyze Another Video</a>
+    </div>
+
+</div>
+
+</body>
+</html>
